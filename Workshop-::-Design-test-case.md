@@ -7,6 +7,34 @@ Free delivery is not offered to regular customers or VIP customers buying anythi
 Given that the minimum number of books to get free delivery is five.
 ```
 
+## Mermaid diagram
+```mermaid
+
+flowchart TD
+    Start([Start: Customer Purchase]) --> CheckCustomer{Is customer<br/>a VIP?}
+    
+    CheckCustomer -->|No| RegularCustomer[Regular Customer]
+    RegularCustomer --> NoFreeDelivery1[No Free Delivery]
+    NoFreeDelivery1 --> End([End])
+    
+    CheckCustomer -->|Yes| CheckProduct{Is purchase<br/>books only?}
+    
+    CheckProduct -->|No| OtherProducts[Purchasing non-book items]
+    OtherProducts --> NoFreeDelivery2[No Free Delivery]
+    NoFreeDelivery2 --> End
+    
+    CheckProduct -->|Yes| CheckQuantity{Number of books<br/>≥ 5?}
+    
+    CheckQuantity -->|No| LessThanFive[Less than 5 books]
+    LessThanFive --> NoFreeDelivery3[No Free Delivery]
+    NoFreeDelivery3 --> End
+    
+    CheckQuantity -->|Yes| FiveOrMore[5 or more books]
+    FiveOrMore --> FreeDelivery[Free Delivery Offered]
+    FreeDelivery --> End
+
+```
+
 ## From AI
 ```
 As expert QA, try to design and generate test cases in table format from requirements in below
